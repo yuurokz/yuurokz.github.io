@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+
+const navItems = [
+    { label: "Inicio", href: "/" },
+    { label: "Mis Proyectos", href: "/proyectos" },
+];
+
+// Icons from Iconify
+const socials = [{ icon: "mdi:github", href: "https://github.com/yuurokz" }];
+---
+
+<header class="w-full bg-grv-bg1 border-b border-grv-bg3 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <!-- Brand -->
+        <a
+            href="/"
+            class="text-xl font-medium tracking-tight text-grv-text hover:text-grv-orange transition-colors"
+        >
+            Yuurokz
+        </a>
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+            <!-- Items -->
+            {navItems.map((item) => (
+                <a
+                    href={item.href}
+                    class="text-sm font-medium text-grv-text hover:text-grv-blue transition-colors"
+                >
+                    {item.label}
+                </a>
+            ))}
+        </nav>
+
+        <!-- Social Links -->
+        <div class="hidden md:flex gap-4">
+            {socials.map((item) => (
+                <a
+                    href={item.href}
+                    target="_blank"
+                    class="text-sm font-medium text-grv-text hover:text-grv-purple transition-colors"
+                >
+                    <Icon name={item.icon} class="text-2xl" />
+                </a>
+            ))}
+        </div>
+    </div>
+</header>
